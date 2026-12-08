@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Électricien Spézet (29540) | PowerElec (maquette 7 : Page locale)</title>
+<meta name="description" content="Électricien à Spézet (29540) : dépannage, rénovation de longères et maisons en pierre, tableau électrique, borne de recharge. 07 48 10 31 98">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0A1A4A;--slate:#23406E;--yellow:#FFBE0A;--amber:#B98200;--cyan:#12C3DC;--paper:#F8F7F3;--mist:#EEF3F9;--line:#DDE3EC}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:#24324F;background:var(--paper);font-size:17px;line-height:1.7}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+h1,h2,h3{font-family:Poppins,sans-serif;color:var(--navy);line-height:1.15}
+.demo{background:var(--yellow);color:var(--navy);text-align:center;font-size:14px;padding:6px 12px;font-weight:600}
+.alert{background:var(--navy);color:#DCE5F5;font-size:14px;padding:10px 5vw;text-align:center}
+.alert strong{color:#fff}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 5vw;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 21px Poppins;color:var(--navy)}
+.brand img{width:40px;background:var(--navy);border-radius:8px;padding:4px}
+nav{display:flex;gap:20px;font-weight:500;font-size:15px}
+nav a{text-decoration:none}nav a:hover{color:var(--amber)}
+.hd-r{display:flex;gap:10px;align-items:center}
+.pill{display:inline-flex;align-items:center;padding:9px 16px;border-radius:40px;font-weight:600;text-decoration:none;font-size:15px;border:1.5px solid var(--line);background:#fff;white-space:nowrap}
+.pill.y{background:var(--yellow);border-color:var(--yellow);color:var(--navy)}
+.crumb{padding:14px 5vw;font-size:14px;color:#5B6A88}
+.crumb a{font-weight:600;text-decoration:none;color:var(--navy)}
+.hero{text-align:center;padding:50px 5vw 40px;background:linear-gradient(#fff,var(--paper))}
+.hero h1{font-size:clamp(36px,5.4vw,70px);font-weight:700;letter-spacing:-1px;max-width:14em;margin:0 auto}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero p{max-width:38em;margin:20px auto 28px;color:#46557A}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 24px;border-radius:40px;font-weight:600;text-decoration:none}
+.btn.y{background:var(--navy);color:#fff}.btn.y:hover{background:var(--slate)}
+.btn.w{background:#fff;border:1.5px solid var(--line)}
+.facts{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;margin:36px auto 0;max-width:900px}
+.facts div{text-align:center}
+.facts strong{display:block;font:700 26px Poppins;color:var(--navy)}
+.facts span{font-size:14px;color:#5B6A88}
+.chips{overflow:hidden;margin-top:34px;border-block:1px solid var(--line);background:#fff;padding:12px 0}
+.track{display:flex;gap:14px;width:max-content;animation:slide 40s linear infinite}
+.chips span{padding:6px 14px;border-radius:30px;background:var(--mist);font-size:14px;font-weight:600;white-space:nowrap}
+@keyframes slide{to{transform:translateX(-50%)}}
+main{max-width:900px;margin:0 auto;padding:0 5vw}
+section{padding:60px 0}
+h2{font-size:clamp(28px,3.2vw,40px);font-weight:700;margin-bottom:18px}
+p+p{margin-top:12px}
+.loc{margin-top:22px;border-left:4px solid var(--yellow);background:var(--mist);padding:14px 18px;border-radius:0 8px 8px 0;font-size:16px}
+.svc{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.svc div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.svc h3{font-size:19px;margin-bottom:4px}
+.svc p{font-size:15px;color:#5B6A88}
+.bio{background:var(--navy);color:#DCE5F5;border-radius:16px;padding:36px;display:grid;grid-template-columns:120px 1fr;gap:28px;align-items:center}
+.bio h2{color:#fff}
+.bio img{width:120px;background:#06112F;border-radius:14px;padding:12px}
+.bio a{color:var(--yellow);font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.two div{background:#fff;border-radius:12px;padding:24px;border-top:4px solid var(--cyan)}
+.two h3{font-size:20px;margin-bottom:6px}
+.real{display:grid;gap:14px}
+.real article{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px;display:grid;grid-template-columns:110px 1fr;gap:18px;align-items:center}
+.real .tag{font-weight:700;font-size:13px;background:var(--mist);border-radius:8px;padding:10px;text-align:center;color:var(--slate)}
+.real h3{font-size:18px}
+.real p{font-size:15px;color:#5B6A88}
+.towns{display:flex;flex-wrap:wrap;gap:10px}
+.towns a{padding:8px 16px;border-radius:30px;background:#fff;border:1px solid var(--line);text-decoration:none;font-weight:500;font-size:15px}
+.towns a:hover{border-color:var(--amber)}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px}
+summary{font-weight:600;cursor:pointer;color:var(--navy)}
+details p{margin-top:10px;color:#46557A}
+.need{background:var(--yellow);border-radius:16px;padding:34px;text-align:center}
+.need h2{margin-bottom:8px}
+.need .btn.y{margin-top:16px}
+footer{background:var(--navy);color:#C9D6F0;margin-top:60px;padding:46px 5vw 90px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px;font-size:15px}
+footer h2{color:#fff;font-size:18px;margin-bottom:10px}
+footer ul{list-style:none}footer li{margin:4px 0}
+footer small{grid-column:1/-1;color:#8FA3D1}
+.sticky{display:none;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px;gap:10px;z-index:9}
+.sticky a{flex:1;text-align:center}
+@media (max-width:860px){nav{display:none}.svc,.two{grid-template-columns:1fr}.bio{grid-template-columns:1fr}footer{grid-template-columns:1fr}.sticky{display:flex}.hd-r .pill:not(.y){display:none}.real article{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="demo">Maquette 7 proposée par Yolpee à PowerElec, sur le modèle « page locale ». Avis et réalisations sont des exemples.</div>
+<div class="alert"><strong>Danger immédiat</strong> (fumée, odeur de brûlé) : appelez le 18 ou le 112. <strong>Coupure sur tout le quartier</strong> : Enedis au 09 72 67 50 29, gratuit, 24 h/24.</div>
+<header>
+  <a class="brand" href="#"><img src="logo-transparent.png" alt="">PowerElec</a>
+  <nav><a href="#services">Services</a><a href="#realisations">Réalisations</a><a href="#artisan">L'artisan</a><a href="#faq">Questions</a></nav>
+  <div class="hd-r"><a class="pill" href="tel:+33748103198">07 48 10 31 98</a><a class="pill y" href="#devis">Devis gratuit</a></div>
+</header>
+<div class="crumb"><a href="#">Accueil</a> › Électricien Spézet</div>
+
+<div class="hero">
+  <h1>Électricien à <em>Spézet</em> et dans les Montagnes Noires</h1>
+  <p>Dépannage, rénovation de longères et de maisons en pierre, tableaux électriques et bornes de recharge, pour les habitants et les exploitations agricoles autour de Spézet.</p>
+  <div class="cta"><a class="btn y" href="tel:+33748103198">Appeler le 07 48 10 31 98</a><a class="btn w" href="#devis">Demander un devis</a></div>
+  <div class="facts">
+    <div><strong>Spézet</strong><span>siège de l'entreprise</span></div>
+    <div><strong>30 km</strong><span>rayon d'intervention</span></div>
+    <div><strong>48 h</strong><span>pour un devis écrit</span></div>
+  </div>
+</div>
+<div class="chips" aria-label="Points forts"><div class="track">
+  <span>Dépannage rapide</span><span>Bornes de recharge</span><span>Longères et maisons en pierre</span><span>Bâtiments agricoles</span><span>NF C 15-100</span><span>Garantie décennale</span><span>Devis gratuit</span>
+  <span aria-hidden="true">Dépannage rapide</span><span aria-hidden="true">Bornes de recharge</span><span aria-hidden="true">Longères et maisons en pierre</span><span aria-hidden="true">Bâtiments agricoles</span><span aria-hidden="true">NF C 15-100</span><span aria-hidden="true">Garantie décennale</span><span aria-hidden="true">Devis gratuit</span>
+</div></div>
+
+<main>
+<section>
+  <h2>Votre électricien au cœur du Centre-Finistère</h2>
+  <p>Spézet est une commune rurale entre Carhaix et Châteauneuf-du-Faou, au pied des Montagnes Noires. Les maisons y sont souvent anciennes : murs épais en granit ou en schiste, longères agrandies au fil des générations, dépendances transformées en garage ou en atelier.</p>
+  <p>Ces bâtiments demandent une électricité adaptée : passages de câbles dans des murs irréguliers, humidité à surveiller, mise à la terre à contrôler. PowerElec connaît ce bâti et travaille en limitant la casse.</p>
+  <p class="loc"><strong>Localisation :</strong> PowerElec est basé à Spézet (29540), à une vingtaine de minutes de Carhaix et de Châteauneuf-du-Faou.</p>
+</section>
+
+<section id="services">
+  <h2>Nos services à Spézet</h2>
+  <div class="svc">
+    <div><h3>Dépannage électrique</h3><p>Coupures, disjoncteur qui saute, recherche de défaut.</p></div>
+    <div><h3>Borne de recharge</h3><p>Pose à domicile, étude de puissance, aide aux primes.</p></div>
+    <div><h3>Rénovation électrique</h3><p>Remise à neuf d'une installation ancienne, pièce par pièce.</p></div>
+    <div><h3>Tableau et mise aux normes</h3><p>Tableau neuf, différentiels 30 mA, terre contrôlée.</p></div>
+    <div><h3>Bâtiments agricoles</h3><p>Hangars, étables, ateliers : éclairage et prises de puissance.</p></div>
+    <div><h3>Diagnostic avant achat</h3><p>État de l'installation avant de signer, avec estimation des travaux.</p></div>
+  </div>
+</section>
+
+<section id="artisan">
+  <div class="bio">
+    <img src="logo-transparent.png" alt="">
+    <div><h2>Un artisan du coin, pas une plateforme</h2><p>Chez PowerElec, la personne qui répond au téléphone est celle qui vient chez vous. Pas d'intermédiaire, pas de commission : un devis clair et un travail suivi.</p><p><a href="#devis">Présenter votre projet</a></p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Spécialiste du bâti du Centre-Bretagne</h2>
+  <div class="two">
+    <div><h3>Longères et maisons en pierre</h3><p>Saignées réduites, goulottes discrètes quand les murs ne le permettent pas, attention à l'humidité.</p></div>
+    <div><h3>Fermes et dépendances</h3><p>Installations séparées pour les bâtiments annexes, prises de force et éclairage étanche.</p></div>
+  </div>
+</section>
+
+<section id="realisations">
+  <h2>Réalisations près de Spézet</h2>
+  <div class="real">
+    <article><span class="tag">Saint-Goazec</span><div><h3>Rénovation complète d'une longère</h3><p>Exemple : tableau neuf, 42 points refaits, chauffage à inertie.</p></div></article>
+    <article><span class="tag">Spézet</span><div><h3>Borne de recharge dans un garage</h3><p>Exemple : borne 7 kW, circuit dédié, charge en heures creuses.</p></div></article>
+    <article><span class="tag">Landeleau</span><div><h3>Éclairage d'un hangar agricole</h3><p>Exemple : projecteurs LED étanches et commande par détecteur.</p></div></article>
+  </div>
+</section>
+
+<section>
+  <h2>Communes proches de Spézet</h2>
+  <div class="towns"><a href="#">Électricien Carhaix</a><a href="#">Électricien Châteauneuf-du-Faou</a><a href="#">Électricien Gourin</a><a href="#">Électricien Saint-Goazec</a><a href="#">Électricien Landeleau</a><a href="#">Électricien Rostrenen</a><a href="#">Électricien Huelgoat</a><a href="#">Électricien Plonévez-du-Faou</a></div>
+</section>
+
+<section id="faq">
+  <h2>Électricien à Spézet : vos questions</h2>
+  <details open><summary>Intervenez-vous le jour même ?</summary><p>Pour une panne, PowerElec fait le maximum pour passer dans la journée autour de Spézet. Appelez plutôt que d'écrire : c'est plus rapide.</p></details>
+  <details><summary>Le devis est-il payant ?</summary><p>Non. La visite et le devis sont gratuits dans un rayon de 30 km.</p></details>
+  <details><summary>Ma longère a une installation très ancienne, faut-il tout refaire ?</summary><p>Pas forcément. Le diagnostic distingue ce qui est dangereux, à refaire tout de suite, de ce qui peut attendre.</p></details>
+  <details><summary>Aidez-vous pour les primes de borne de recharge ?</summary><p>Oui, PowerElec vous indique les aides possibles et remplit le dossier avec vous.</p></details>
+</section>
+
+<section id="devis">
+  <div class="need">
+    <h2>Besoin d'un électricien à Spézet ?</h2>
+    <p>Appelez directement : réponse dans la journée.</p>
+    <a class="btn y" href="tel:+33748103198">07 48 10 31 98</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div><h2>Services</h2><ul><li>Dépannage</li><li>Borne de recharge</li><li>Rénovation</li><li>Tableau électrique</li></ul></div>
+  <div><h2>Zones</h2><ul><li>Spézet</li><li>Carhaix</li><li>Châteauneuf-du-Faou</li><li>Gourin</li></ul></div>
+  <div><h2>PowerElec</h2><ul><li>Spézet (29540)</li><li><a href="tel:+33748103198">07 48 10 31 98</a></li><li>Lundi au vendredi, 8 h à 18 h 30</li></ul></div>
+  <small>Maquette réalisée par Yolpee (yolpee.com) pour PowerElec. Réalisations et avis d'exemple.</small>
+</footer>
+<div class="sticky"><a class="btn y" href="tel:+33748103198">Appeler</a><a class="btn w" href="#devis">Devis gratuit</a></div>
+</body>
+</html>

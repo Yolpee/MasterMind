@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PowerElec, électricien à Spézet (maquette 6 : Artisan conseil)</title>
+<meta name="description" content="PowerElec, électricien à Spézet : dépannage, installation, rénovation, chauffage, éclairage. Estimation en ligne et autodiagnostic.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0A1A4A;--ink:#14284F;--teal:#0B8FA6;--cyan:#12C3DC;--yellow:#FFBE0A;--bg:#F5F8FB;--line:#DCE5EE}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Instrument Sans",Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:17px;line-height:1.65}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.demo{background:var(--yellow);color:var(--navy);text-align:center;font-size:14px;padding:6px 12px;font-weight:600}
+.top{background:var(--navy);color:#C9D6F0;font-size:14px;display:flex;justify-content:space-between;padding:7px 5vw}
+.top a{color:#fff}
+header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 5vw;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:22px;color:var(--navy)}
+.brand img{width:42px;background:var(--navy);padding:4px;border-radius:6px}
+nav{display:flex;align-items:center;gap:22px;font-size:15px;font-weight:500}
+nav a{text-decoration:none}nav a:hover{color:var(--teal)}
+.b{display:inline-block;padding:11px 18px;border-radius:4px;font-weight:600;text-decoration:none;font-size:15px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font-family:inherit;cursor:pointer}
+.b.fill{background:var(--teal);border-color:var(--teal);color:#fff}.b.fill:hover{background:#087386}
+h1,h2,h3{color:var(--navy);line-height:1.12}
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:560px;background:#fff}
+.hero .txt{padding:70px 5vw 60px}
+.hero h1{font-size:clamp(40px,4.6vw,64px);font-weight:700;letter-spacing:-1px}
+.hero h1 span{display:block;color:var(--teal)}
+.hero p{max-width:32em;margin-top:20px;color:#3D4F73}
+.promise{border-left:3px solid var(--teal);padding-left:16px;margin:24px 0;font-weight:600;color:var(--teal)!important}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.visual{position:relative;overflow:hidden;background:#16305F}
+.visual svg{position:absolute;inset:0;width:100%;height:100%}
+.visual .cap{position:absolute;left:24px;bottom:22px;color:#fff;font-size:14px}
+section{padding:90px 5vw}
+.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;max-width:1150px;margin:0 auto}
+h2{font-size:clamp(30px,3.4vw,44px);font-weight:700;letter-spacing:-.5px}
+.split p+p{margin-top:14px}
+.inner{max-width:1150px;margin:0 auto}
+.lead{max-width:40em;color:#3D4F73;margin:16px 0 34px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:28px}
+.card h3{font-size:21px;margin-bottom:8px}
+.card p{color:#4A5B7C;font-size:16px}
+.card a{display:inline-block;margin-top:14px;color:var(--teal);font-weight:600;text-decoration:none;font-size:15px}
+.dark{background:var(--navy);color:#C9D6F0}
+.dark h2{color:#fff}
+.panel{background:#fff;border:1px solid var(--line);border-radius:8px;padding:30px}
+.panel label{display:block;font-weight:600;margin:12px 0 6px}
+.panel select,.panel input,.panel textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:4px;font:inherit}
+.out{margin-top:20px;background:var(--bg);border-radius:6px;padding:18px}
+.out strong{display:block;font-size:32px;color:var(--navy)}
+.small{font-size:14px;color:#6A7A99;margin-top:10px}
+.big{font-size:88px;font-weight:700;color:var(--teal);line-height:1}
+.diag{border-left:4px solid var(--yellow);background:#fff;padding:34px;border-radius:0 8px 8px 0;max-width:900px;margin:0 auto}
+.q{margin-top:18px}
+.q p{font-weight:600}
+.q .opts{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.q button{font:inherit;padding:9px 16px;border:1.5px solid var(--navy);background:#fff;border-radius:30px;cursor:pointer}
+.q button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.verdict{margin-top:22px;padding:16px;border-radius:6px;background:#EAF7FA;display:none}
+.ok{display:none;margin-top:12px;font-weight:600;color:var(--teal)}
+footer{background:var(--navy);color:#C9D6F0;padding:40px 5vw;font-size:15px}
+footer nav{margin:14px 0;gap:18px;flex-wrap:wrap}
+footer small{display:block;margin-top:16px;color:#8FA3D1}
+@media (max-width:950px){.hero,.split{grid-template-columns:1fr}.visual{min-height:300px}.grid{grid-template-columns:1fr}header nav a:not(.fill){display:none}.top span:last-child{display:none}.split{gap:28px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="demo">Maquette 6 proposée par Yolpee à PowerElec, sur le modèle « artisan conseil ». Avis et tarifs sont des exemples.</div>
+<div class="top"><span>Spézet, Centre-Finistère</span><a href="tel:+33748103198">07 48 10 31 98</a><span>Votre électricien de proximité</span></div>
+<header>
+  <a class="brand" href="#"><img src="logo-transparent.png" alt="">PowerElec</a>
+  <nav><a href="#prestations">Prestations</a><a href="#approche">Approche</a><a href="#zone">Zone</a><a href="#diag">Autodiagnostic</a><a class="b" href="#estimer">Estimer mes travaux</a><a class="b fill" href="#contact">Demander un devis</a></nav>
+</header>
+
+<div class="hero">
+  <div class="txt">
+    <h1>Des installations claires,<span>expliquées avant d'être posées.</span></h1>
+    <p>Électricien indépendant à Spézet, j'accompagne particuliers et professionnels pour le dépannage, la rénovation et les installations neuves, dans un rayon de 30 km.</p>
+    <p class="promise">Comprendre la panne avant de la réparer.<br>Chiffrer avant de commencer.</p>
+    <div class="row"><a class="b fill" href="#prestations">Voir les prestations</a><a class="b" href="#contact">Présenter mon projet</a></div>
+  </div>
+  <div class="visual" aria-hidden="true">
+    <svg viewBox="0 0 600 560" preserveAspectRatio="xMidYMid slice">
+      <rect x="70" y="70" width="460" height="420" rx="14" fill="#E9EEF4"/>
+      <rect x="100" y="120" width="400" height="90" rx="6" fill="#CBD5E2"/><rect x="100" y="250" width="400" height="90" rx="6" fill="#CBD5E2"/><rect x="100" y="380" width="400" height="70" rx="6" fill="#CBD5E2"/>
+      <g fill="#fff" stroke="#0A1A4A" stroke-width="3">
+        <rect x="112" y="130" width="52" height="70" rx="4"/><rect x="172" y="130" width="52" height="70" rx="4"/><rect x="232" y="130" width="52" height="70" rx="4"/><rect x="292" y="130" width="52" height="70" rx="4"/><rect x="352" y="130" width="52" height="70" rx="4"/><rect x="412" y="130" width="76" height="70" rx="4"/>
+        <rect x="112" y="260" width="52" height="70" rx="4"/><rect x="172" y="260" width="52" height="70" rx="4"/><rect x="232" y="260" width="52" height="70" rx="4"/><rect x="292" y="260" width="52" height="70" rx="4"/><rect x="352" y="260" width="52" height="70" rx="4"/><rect x="412" y="260" width="52" height="70" rx="4"/>
+      </g>
+      <g fill="#0A1A4A"><rect x="130" y="146" width="16" height="22" rx="2"/><rect x="190" y="146" width="16" height="22" rx="2"/><rect x="250" y="146" width="16" height="22" rx="2"/><rect x="310" y="146" width="16" height="22" rx="2"/><rect x="370" y="146" width="16" height="22" rx="2"/><rect x="438" y="146" width="24" height="22" rx="2" fill="#FFBE0A"/>
+      <rect x="130" y="276" width="16" height="22" rx="2"/><rect x="190" y="276" width="16" height="22" rx="2"/><rect x="250" y="276" width="16" height="22" rx="2"/><rect x="310" y="276" width="16" height="22" rx="2"/><rect x="370" y="276" width="16" height="22" rx="2"/><rect x="430" y="276" width="16" height="22" rx="2"/></g>
+      <g font-family="Instrument Sans,Arial" font-size="11" fill="#0A1A4A"><text x="118" y="190">Cuisine</text><text x="178" y="190">Prises</text><text x="236" y="190">Éclair.</text><text x="298" y="190">Four</text><text x="356" y="190">Lave-l.</text><text x="418" y="190">Diff. 30 mA</text></g>
+    </svg>
+    <p class="cap">Un tableau repéré circuit par circuit (illustration)</p>
+  </div>
+</div>
+
+<section>
+  <div class="split">
+    <div><h2>Un artisan indépendant, un seul interlocuteur.</h2><p style="margin-top:22px"><a class="b" href="#contact">Me présenter votre besoin</a></p></div>
+    <div>
+      <p>PowerElec, c'est un électricien installé à Spézet, au pied des Montagnes Noires. Vous appelez, c'est lui qui répond, qui vient voir et qui fait les travaux.</p>
+      <p>Avant de toucher à quoi que ce soit, il regarde l'installation dans son ensemble : ce qui est dangereux, ce qui peut attendre, ce qui coûtera moins cher à faire en une fois.</p>
+      <p>Les explications sont données avec des mots simples, et le devis détaille chaque poste.</p>
+    </div>
+  </div>
+</section>
+
+<section id="prestations" style="background:#EDF2F8">
+  <div class="inner">
+    <h2>Ce que PowerElec fait chez vous</h2>
+    <p class="lead">Du petit dépannage à la rénovation complète, avec la même méthode : diagnostic, devis écrit, travaux propres.</p>
+    <div class="grid">
+      <div class="card"><h3>Dépannage électrique</h3><p>Trouver l'origine d'une coupure ou d'un disjoncteur qui saute, et réparer durablement.</p><a href="#diag">Faire l'autodiagnostic</a></div>
+      <div class="card"><h3>Installation et rénovation</h3><p>Maison neuve, extension, longère à remettre aux normes NF C 15-100.</p><a href="#contact">Demander une visite</a></div>
+      <div class="card"><h3>Tableau électrique</h3><p>Remplacement, protections différentielles et repérage de chaque circuit.</p><a href="#estimer">Estimer le coût</a></div>
+      <div class="card"><h3>Chauffage électrique</h3><p>Radiateurs à inertie, programmation pièce par pièce, sèche-serviettes.</p><a href="#contact">En parler</a></div>
+      <div class="card"><h3>Éclairage</h3><p>Intérieur et extérieur, détecteurs de présence, LED économes.</p><a href="#contact">En parler</a></div>
+      <div class="card"><h3>Borne de recharge</h3><p>Recharge à domicile pour véhicule électrique, étude de puissance comprise.</p><a href="#estimer">Estimer le coût</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="approche">
+  <div class="split">
+    <h2>Le premier outil, c'est la question « qu'est-ce qui s'est passé ? »</h2>
+    <div>
+      <p>Beaucoup de pannes se comprennent avant même d'ouvrir le tableau : quel appareil tournait, à quelle heure, depuis quand.</p>
+      <p>Ensuite seulement viennent les mesures et les solutions. Quand il y en a plusieurs, vous les voyez toutes, avec leur prix.</p>
+      <p>La bonne solution est celle qui règle votre problème, pas forcément la plus chère.</p>
+    </div>
+  </div>
+</section>
+
+<section id="estimer">
+  <div class="split">
+    <div><h2>Une première estimation, avant de décider.</h2><p style="margin-top:16px;color:#3D4F73">Choisissez vos travaux pour obtenir une fourchette indicative. Le prix définitif est fixé après la visite.</p></div>
+    <div class="panel">
+      <label for="job">Type de travaux</label>
+      <select id="job">
+        <option value="250-450">Remplacement d'un tableau (appartement)</option>
+        <option value="900-1600">Remplacement d'un tableau (maison)</option>
+        <option value="1100-1700">Borne de recharge 7 kW posée</option>
+        <option value="80-140">Ajout d'une prise sur circuit existant</option>
+        <option value="6000-11000">Rénovation complète maison 100 m²</option>
+      </select>
+      <label for="dist">Distance depuis Spézet</label>
+      <select id="dist"><option value="0">Moins de 15 km</option><option value="30">15 à 30 km</option></select>
+      <div class="out" aria-live="polite"><strong id="range">250 à 450 € TTC</strong><span>fourchette indicative, déplacement compris</span></div>
+      <p class="small">Fourchettes d'exemple à remplacer par les tarifs réels de PowerElec.</p>
+    </div>
+  </div>
+</section>
+
+<section id="zone" style="background:#EDF2F8">
+  <div class="split">
+    <div><h2>Un artisan de proximité, en Centre-Finistère.</h2><p class="big" style="margin-top:20px">30 km</p><p style="color:var(--teal);font-weight:600">autour de Spézet</p></div>
+    <div><p>Spézet, Carhaix, Châteauneuf-du-Faou, Gourin, Saint-Goazec, Landeleau, Rostrenen, Huelgoat : PowerElec intervient dans toutes les communes à moins d'une demi-heure.</p><p>Plus loin, pour un chantier important, demandez : c'est souvent possible.</p><p style="margin-top:20px"><a class="b fill" href="#contact">Contacter PowerElec</a></p></div>
+  </div>
+</section>
+
+<section id="diag">
+  <div class="diag">
+    <h2>Une panne électrique ?</h2>
+    <p style="margin-top:8px">Trois questions pour savoir quoi faire en attendant l'électricien. Cela ne remplace pas un diagnostic sur place.</p>
+    <div class="q" data-q="0"><p>Les voisins ont-ils du courant ?</p><div class="opts"><button data-v="oui" aria-pressed="false">Oui</button><button data-v="non" aria-pressed="false">Non</button></div></div>
+    <div class="q" data-q="1"><p>Le disjoncteur général est-il baissé ?</p><div class="opts"><button data-v="oui" aria-pressed="false">Oui</button><button data-v="non" aria-pressed="false">Non</button></div></div>
+    <div class="q" data-q="2"><p>Sentez-vous une odeur de brûlé ?</p><div class="opts"><button data-v="oui" aria-pressed="false">Oui</button><button data-v="non" aria-pressed="false">Non</button></div></div>
+    <p class="verdict" id="verdict" role="status"></p>
+  </div>
+</section>
+
+<section id="contact" style="background:#fff">
+  <div class="split">
+    <div><h2>Présentez votre projet</h2><p style="margin-top:14px">Appelez le <a href="tel:+33748103198"><strong>07 48 10 31 98</strong></a> ou laissez vos coordonnées : PowerElec vous rappelle dans la journée.</p><p style="margin-top:14px">PowerElec, Spézet (29540)<br>Lundi au vendredi, 8 h à 18 h 30</p></div>
+    <form id="f" class="panel">
+      <label for="n">Votre nom</label><input id="n" name="nom" required autocomplete="name">
+      <label for="t">Téléphone</label><input id="t" name="tel" type="tel" required autocomplete="tel">
+      <label for="m">Votre besoin</label><textarea id="m" rows="3"></textarea>
+      <p style="margin-top:16px"><button class="b fill" type="submit">Envoyer ma demande</button></p>
+      <p class="ok" id="ok" role="status">Demande envoyée. PowerElec vous rappelle dans la journée.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <strong style="color:#fff">PowerElec</strong><br>Électricien à Spézet et en Centre-Finistère.
+  <nav><a href="#">Accueil</a><a href="#prestations">Prestations</a><a href="#estimer">Estimation</a><a href="#diag">Autodiagnostic</a><a href="#contact">Contact</a></nav>
+  <small>07 48 10 31 98. Maquette réalisée par Yolpee (yolpee.com).</small>
+</footer>
+
+<script>
+const job=document.getElementById('job'),dist=document.getElementById('dist');
+function est(){const[a,b]=job.value.split('-').map(Number),d=+dist.value;document.getElementById('range').textContent=`${(a+d).toLocaleString('fr-FR')} à ${(b+d).toLocaleString('fr-FR')} € TTC`;}
+job.onchange=dist.onchange=est;est();
+const ans={};
+document.querySelectorAll('.q button').forEach(b=>b.addEventListener('click',()=>{const q=b.closest('.q');q.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');ans[q.dataset.q]=b.dataset.v;verdict();}));
+function verdict(){const v=document.getElementById('verdict');let t='';
+ if(ans[2]==='oui')t="Coupez le disjoncteur général et ne touchez à rien. En cas de fumée, appelez le 18, puis PowerElec.";
+ else if(ans[0]==='non')t="La coupure vient sans doute du réseau : contactez Enedis au 09 72 67 50 29.";
+ else if(ans[1]==='oui')t="Réarmez le disjoncteur une seule fois. S'il ressaute, débranchez les appareils et appelez PowerElec.";
+ else if(Object.keys(ans).length===3)t="Un circuit est probablement en défaut. Notez ce qui ne marche plus et appelez le 07 48 10 31 98.";
+ if(t){v.textContent=t;v.style.display='block';}}
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').style.display='block';});
+</script>
+</body>
+</html>
