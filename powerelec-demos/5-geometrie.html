@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PowerElec, électricien en Centre Bretagne (maquette 5 : Géométrie)</title>
+<meta name="description" content="PowerElec, électricien en Centre Bretagne : installation, rénovation, dépannage, borne de recharge et domotique.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0A1A4A;--blue:#0A4FB0;--mid:#1B7FC8;--cyan:#12C3DC;--yellow:#FFBE0A;--copper:#C98A5B}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;color:var(--navy);background:#fff;font-size:17px;line-height:1.65}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.demo{background:var(--navy);color:#fff;text-align:center;font-size:14px;padding:6px 12px}
+h1,h2,h3{font-family:Unbounded,sans-serif;line-height:1.05}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 5vw}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:900 22px Unbounded}
+.brand img{width:46px;background:var(--navy);padding:5px}
+header a.btn{font-weight:700;text-decoration:none;background:var(--yellow);padding:10px 20px}
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:30px;padding:30px 5vw 0}
+.hero h1{font-size:clamp(36px,5vw,68px);font-weight:900;letter-spacing:-1px}
+.hero .sub{font-size:20px;max-width:26em;margin:22px 0 60px;font-weight:500;line-height:1.5}
+.house{width:100%;max-width:560px;justify-self:end;display:block}
+.house path{fill:none;stroke-width:26;stroke-linejoin:miter;stroke-dasharray:1600;stroke-dashoffset:1600;animation:draw 1.4s cubic-bezier(.6,0,.2,1) forwards}
+.house path:nth-child(2){animation-delay:.15s}.house path:nth-child(3){animation-delay:.3s}.house path:nth-child(4){animation-delay:.45s}
+.house rect{opacity:0;animation:fade .4s 1.4s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes fade{to{opacity:1}}
+.base{height:26px;background:var(--navy)}
+/* sections emboîtées comme les contours du logo */
+.frame{margin:0 5vw;border-left:14px solid var(--c);padding:70px 0 70px 5vw}
+.frame.c1{--c:var(--cyan)}.frame.c2{--c:var(--mid);margin-left:calc(5vw + 28px)}.frame.c3{--c:var(--yellow);margin-left:calc(5vw + 56px)}.frame.c4{--c:var(--blue);margin-left:calc(5vw + 84px)}
+h2{font-size:clamp(28px,3.4vw,44px);font-weight:700;margin-bottom:26px;max-width:18em}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 40px}
+.svc div{border-top:6px solid var(--k);padding-top:14px}
+.svc h3{font-size:19px;font-weight:700;margin-bottom:6px}
+.svc p{max-width:24em}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.why strong{display:block;font:900 clamp(34px,4vw,52px) Unbounded;color:var(--blue)}
+.quote{font-size:clamp(21px,2.2vw,28px);font-weight:500;max-width:30em;line-height:1.4}
+.quote cite{display:block;font-size:15px;font-style:normal;color:#4A5A86;margin-top:10px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+.tel{display:inline-block;font:900 clamp(30px,3.6vw,48px) Unbounded;text-decoration:none;border-bottom:8px solid var(--yellow);margin:6px 0 16px}
+form{display:grid;gap:12px}
+label{font-weight:700;font-size:15px}
+input,select,textarea{width:100%;margin-top:4px;padding:12px;border:2px solid var(--navy);border-radius:0;font:inherit}
+button.send{background:var(--navy);color:#fff;border:0;padding:16px;font:700 16px Unbounded;cursor:pointer}
+button.send:hover{background:var(--blue)}
+.ok{display:none;background:var(--yellow);padding:10px;font-weight:700}
+footer{background:var(--navy);color:#C7D6F2;padding:26px 5vw;font-size:14px;margin-top:40px}
+@media (max-width:900px){.hero,.contact{grid-template-columns:1fr}.hero h1{padding-bottom:0}.house{justify-self:center;max-width:380px}.svc,.why{grid-template-columns:1fr}.frame.c2,.frame.c3,.frame.c4{margin-left:calc(5vw + 10px)}.frame{padding-left:20px}}
+@media (prefers-reduced-motion:reduce){.house path{animation:none;stroke-dashoffset:0}.house rect{animation:none;opacity:1}}
+</style>
+</head>
+<body>
+<div class="demo">Maquette 5 sur 5 proposée par Yolpee à PowerElec. Téléphone, adresse et avis sont des exemples à remplacer.</div>
+<header>
+  <a class="brand" href="#"><img src="logo-transparent.png" alt="">PowerElec</a>
+  <a class="btn" href="#devis">Devis gratuit</a>
+</header>
+
+<div class="hero">
+  <div>
+    <h1>L'électricité de votre maison, du tableau jusqu'au toit.</h1>
+    <p class="sub">Installation, rénovation, dépannage, borne de recharge et domotique en Centre Bretagne.</p>
+  </div>
+  <svg class="house" viewBox="0 0 560 470" aria-hidden="true">
+    <path d="M30 470V200L280 20l250 180v270" stroke="#12C3DC"/>
+    <path d="M82 470V226L280 84l198 142v244" stroke="#1B7FC8"/>
+    <path d="M134 470V252L280 148l146 104v218" stroke="#FFBE0A"/>
+    <path d="M186 470V280l94-68 94 68v190" stroke="#0A4FB0"/>
+    <rect x="258" y="380" width="44" height="90" fill="#C98A5B"/>
+  </svg>
+</div>
+<div class="base"></div>
+
+<section class="frame c1">
+  <h2>Ce que fait PowerElec</h2>
+  <div class="svc">
+    <div style="--k:var(--cyan)"><h3>Installation neuve</h3><p>Maison, extension ou garage : câblage complet et passage du Consuel.</p></div>
+    <div style="--k:var(--mid)"><h3>Rénovation</h3><p>Une installation ancienne remise à niveau, sans tout casser.</p></div>
+    <div style="--k:var(--yellow)"><h3>Dépannage</h3><p>Panne, disjoncteur qui saute, prise abîmée. Urgences 7 j/7.</p></div>
+    <div style="--k:var(--blue)"><h3>Tableau électrique</h3><p>Remplacement, étiquetage et protections différentielles.</p></div>
+    <div style="--k:var(--copper)"><h3>Borne de recharge</h3><p>Recharge à domicile en 7 kW, dossier de prime inclus.</p></div>
+    <div style="--k:var(--navy)"><h3>Domotique</h3><p>Chauffage, volets et éclairage pilotés depuis le téléphone.</p></div>
+  </div>
+</section>
+
+<section class="frame c2">
+  <h2>Pourquoi on nous rappelle</h2>
+  <div class="why">
+    <div><strong>48 h</strong>pour un devis écrit, détaillé poste par poste.</div>
+    <div><strong>30 km</strong>autour de Carhaix, sans frais de route cachés.</div>
+    <div><strong>10 ans</strong>de garantie décennale sur l'installation.</div>
+  </div>
+</section>
+
+<section class="frame c3">
+  <p class="quote">« Un vrai pro : le tableau est net, chaque circuit porte un nom, et il a pris le temps de tout nous expliquer. »<cite>Avis d'exemple, Morgane à Spézet</cite></p>
+</section>
+
+<section class="frame c4" id="devis">
+  <div class="contact">
+    <div>
+      <h2>Demandez votre devis</h2>
+      <a class="tel" href="tel:+33298000000">02 98 00 00 00</a>
+      <p>Du lundi au vendredi, 8 h à 18 h 30. Urgences 7 j/7.<br>PowerElec, Centre Bretagne (adresse à compléter)</p>
+    </div>
+    <form id="f">
+      <label>Votre nom<input name="nom" required autocomplete="name"></label>
+      <label>Téléphone<input name="tel" type="tel" required autocomplete="tel"></label>
+      <label>Votre besoin<select name="t"><option>Installation neuve</option><option>Rénovation</option><option>Dépannage</option><option>Tableau électrique</option><option>Borne de recharge</option><option>Domotique</option></select></label>
+      <label>En quelques mots<textarea name="msg" rows="3"></textarea></label>
+      <button class="send" type="submit">Envoyer ma demande</button>
+      <p class="ok" id="ok" role="status">Demande envoyée. PowerElec vous rappelle dans la journée.</p>
+    </form>
+  </div>
+</section>
+<footer>Maquette réalisée par Yolpee (yolpee.com) pour PowerElec. Contenus d'exemple.</footer>
+<script>
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').style.display='block';e.target.querySelector('button').textContent='Demande envoyée';});
+</script>
+</body>
+</html>

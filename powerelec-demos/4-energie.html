@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PowerElec, borne de recharge, solaire et domotique (maquette 4 : Énergie)</title>
+<meta name="description" content="Borne de recharge, panneaux solaires et maison connectée en Centre Bretagne : étude, pose et suivi par PowerElec.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0A1A4A;--deep:#071338;--blue:#0A4FB0;--mid:#1B7FC8;--cyan:#12C3DC;--yellow:#FFBE0A;--copper:#C98A5B;--mist:#C7D6F2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Hanken Grotesk",system-ui,sans-serif;background:var(--deep);color:#fff;font-size:17px;line-height:1.65}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.demo{background:var(--cyan);color:var(--deep);text-align:center;font-size:14px;padding:6px 12px;font-weight:600}
+h1,h2,h3{font-family:Sora,sans-serif;line-height:1.08}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 5vw}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:800 24px Sora}
+.brand img{width:44px}
+nav{display:flex;gap:26px}nav a{text-decoration:none;color:var(--mist)}nav a:hover{color:#fff}
+.hero{padding:40px 5vw 30px;text-align:center}
+.hero h1{font-size:clamp(38px,5.4vw,74px);font-weight:800;max-width:15em;margin:0 auto;letter-spacing:-1.5px}
+.hero p{color:var(--mist);font-size:20px;max-width:34em;margin:18px auto 0}
+.flow{max-width:1100px;margin:30px auto 0;padding:0 3vw}
+.flow svg{width:100%;height:auto;display:block}
+.wire{fill:none;stroke-width:5;stroke-linecap:round;stroke-dasharray:4 14;animation:run 1.2s linear infinite}
+@keyframes run{to{stroke-dashoffset:-36}}
+.lbl{font:600 15px "Hanken Grotesk";fill:var(--mist)}
+.val{font:700 20px Sora;fill:#fff}
+section{padding:80px 5vw}
+h2{font-size:clamp(32px,4vw,52px);font-weight:800;letter-spacing:-1px;margin-bottom:16px;max-width:17em}
+.lead{color:var(--mist);max-width:38em;margin-bottom:36px}
+.offers{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:20px}
+.offer{padding:30px;border-radius:18px;background:var(--navy);border:1px solid #233A7A}
+.offer.big{background:linear-gradient(160deg,var(--blue),var(--navy) 70%)}
+.offer h3{font-size:26px;margin-bottom:8px}
+.offer .tag{display:inline-block;margin-top:14px;color:var(--yellow);font-weight:600}
+.offer ul{margin:10px 0 0 20px;color:var(--mist)}
+.sim{background:#0D1F55;border-radius:24px;display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:46px;max-width:1100px}
+.sim label{display:block;font-weight:600;margin-bottom:8px}
+.sim input[type=range]{width:100%;accent-color:var(--yellow);height:30px}
+.sim output{font:800 44px Sora;color:var(--yellow);display:block}
+.res{display:grid;gap:18px;align-content:center}
+.res div{border-left:4px solid var(--cyan);padding-left:16px}
+.res strong{font:800 34px Sora;display:block}
+.res span{color:var(--mist)}
+.small{font-size:14px;color:#8FA3D1;margin-top:14px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+.contact .tel{display:block;font:800 clamp(34px,4vw,52px) Sora;color:var(--yellow);text-decoration:none;margin:8px 0 12px}
+form{display:grid;gap:12px}
+label.f{font-weight:600;font-size:15px;color:var(--mist)}
+input,select,textarea{width:100%;margin-top:4px;padding:13px;border:1px solid #2F4A92;border-radius:10px;background:#0D1F55;color:#fff;font:inherit}
+button.send{background:var(--yellow);color:var(--deep);border:0;border-radius:10px;padding:15px;font:700 18px Sora;cursor:pointer}
+.ok{display:none;background:#3BDB8F;color:var(--deep);padding:10px;border-radius:10px;font-weight:600}
+blockquote{font-size:21px;margin-top:30px;max-width:30em}
+cite{display:block;font-size:15px;font-style:normal;color:#8FA3D1;margin-top:6px}
+footer{padding:26px 5vw;color:#8FA3D1;font-size:14px;border-top:1px solid #1A2D66}
+@media (max-width:900px){.offers,.sim,.contact{grid-template-columns:1fr}.sim{padding:26px}nav{display:none}}
+@media (prefers-reduced-motion:reduce){.wire{animation:none}*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="demo">Maquette 4 sur 5 proposée par Yolpee à PowerElec. Téléphone, chiffres et avis sont des exemples à remplacer.</div>
+<header>
+  <a class="brand" href="#"><img src="logo-transparent.png" alt="">PowerElec</a>
+  <nav><a href="#offres">Solutions</a><a href="#simu">Simulateur</a><a href="#devis">Devis</a></nav>
+</header>
+
+<div class="hero">
+  <h1>Produisez, pilotez et rechargez à la maison.</h1>
+  <p>Panneaux solaires, borne de recharge et maison connectée : PowerElec relie le tout à un tableau électrique prêt à suivre.</p>
+</div>
+<div class="flow">
+  <svg viewBox="0 0 1000 330" role="img" aria-label="Le soleil alimente les panneaux, qui alimentent la maison, puis la voiture via la borne.">
+    <!-- soleil -->
+    <circle cx="90" cy="90" r="46" fill="#FFBE0A"/>
+    <g stroke="#FFBE0A" stroke-width="5" stroke-linecap="round"><path d="M90 18v-14M90 176v-14M18 90h-14M176 90h-14M39 39l-10-10M151 151l-10-10M141 39l10-10M39 141l-10 10"/></g>
+    <text class="lbl" x="58" y="205">Soleil</text>
+    <path class="wire" stroke="#FFBE0A" d="M150 110 C 230 110 250 120 320 130"/>
+    <!-- maison inspirée du logo : contours imbriqués -->
+    <g fill="none" stroke-linejoin="miter">
+      <path d="M330 300V150L480 40l150 110v150Z" stroke="#12C3DC" stroke-width="12"/>
+      <path d="M360 300V162L480 74l120 88v138" stroke="#1B7FC8" stroke-width="12"/>
+      <path d="M392 300V178L480 112l88 66v122" stroke="#FFBE0A" stroke-width="12"/>
+      <path d="M424 300V196L480 152l56 44v104" stroke="#0A4FB0" stroke-width="12"/>
+      <rect x="464" y="240" width="32" height="60" fill="#C98A5B"/>
+    </g>
+    <!-- panneaux sur le toit -->
+    <g fill="#0A4FB0" stroke="#C7D6F2" stroke-width="2"><path d="M335 140l58-42 18 14-58 42z"/><path d="M400 92l40-30 18 14-40 30z"/></g>
+    <text class="lbl" x="420" y="325">Maison et tableau</text>
+    <path class="wire" stroke="#12C3DC" d="M640 250 C 700 250 720 250 760 250"/>
+    <!-- borne -->
+    <rect x="770" y="180" width="44" height="110" rx="8" fill="#12C3DC"/><rect x="780" y="196" width="24" height="30" rx="3" fill="#071338"/>
+    <path d="M792 238l-8 16h14l-8 16" stroke="#071338" stroke-width="4" fill="none"/>
+    <path class="wire" stroke="#12C3DC" d="M814 250 C 850 250 860 262 880 262"/>
+    <!-- voiture -->
+    <path d="M870 290v-28l22-34h70l22 34v28z" fill="#1B7FC8"/><circle cx="895" cy="294" r="14" fill="#C7D6F2"/><circle cx="965" cy="294" r="14" fill="#C7D6F2"/>
+    <text class="lbl" x="770" y="325">Borne</text><text class="lbl" x="900" y="325">Voiture</text>
+    <text class="val" x="190" y="96">≈ 3 kWc</text><text class="val" x="660" y="236">7 kW</text>
+  </svg>
+</div>
+
+<section id="offres">
+  <h2>Trois chantiers, un seul électricien</h2>
+  <p class="lead">Chaque équipement est raccordé et protégé dans le tableau, avec la paperasse faite pour vous.</p>
+  <div class="offers">
+    <div class="offer big"><h3>Borne de recharge</h3><p>Rechargez la nuit en heures creuses, sans rallonge ni prise qui chauffe.</p><ul><li>Étude de votre abonnement et de la puissance disponible</li><li>Pose murale ou sur pied, 7 kW</li><li>Dossier de prime rempli avec vous</li></ul><span class="tag">Pose en une journée</span></div>
+    <div class="offer"><h3>Solaire en autoconsommation</h3><p>Des panneaux dimensionnés sur votre consommation réelle, pas sur une plaquette.</p><span class="tag">Étude gratuite</span></div>
+    <div class="offer"><h3>Maison connectée</h3><p>Chauffage, volets et éclairage pilotés depuis le téléphone.</p><span class="tag">Sans tout recâbler</span></div>
+  </div>
+</section>
+
+<section id="simu">
+  <div class="sim">
+    <div>
+      <h2>Combien coûte une recharge à la maison ?</h2>
+      <label for="km">Kilomètres parcourus par jour</label>
+      <output id="kmo" for="km">40 km</output>
+      <input type="range" id="km" min="10" max="150" step="5" value="40">
+      <p class="small">Estimation indicative : 17 kWh aux 100 km, 0,21 € le kWh en heures creuses, borne de 7 kW.</p>
+    </div>
+    <div class="res" aria-live="polite">
+      <div><strong id="t">1 h 00</strong><span>de charge chaque nuit</span></div>
+      <div><strong id="c">1,43 €</strong><span>par jour en heures creuses</span></div>
+      <div><strong id="m">43 €</strong><span>par mois, environ</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="devis">
+  <div>
+    <h2>Parlons de votre projet</h2>
+    <a class="tel" href="tel:+33298000000">02 98 00 00 00</a>
+    <p style="color:var(--mist)">Visite et étude gratuites en Centre Bretagne.<br>PowerElec (adresse à compléter)</p>
+    <blockquote>« Borne posée, tableau refait au passage, et le dossier de prime réglé en dix minutes avec lui. »<cite>Avis d'exemple, Thomas à Gourin</cite></blockquote>
+  </div>
+  <form id="f">
+    <label class="f">Votre nom<input name="nom" required autocomplete="name"></label>
+    <label class="f">Téléphone<input name="tel" type="tel" required autocomplete="tel"></label>
+    <label class="f">Projet<select name="p"><option>Borne de recharge</option><option>Panneaux solaires</option><option>Maison connectée</option><option>Plusieurs de ces projets</option></select></label>
+    <label class="f">Précisions<textarea name="msg" rows="3"></textarea></label>
+    <button class="send" type="submit">Demander mon étude gratuite</button>
+    <p class="ok" id="ok" role="status">Demande envoyée. PowerElec vous rappelle pour fixer la visite.</p>
+  </form>
+</section>
+<footer>Maquette réalisée par Yolpee (yolpee.com) pour PowerElec. Contenus et chiffres d'exemple.</footer>
+
+<script>
+const km=document.getElementById('km'),fmt=n=>n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});
+function calc(){const k=+km.value,kwh=k*0.17,day=kwh*0.21,h=kwh/7;document.getElementById('kmo').textContent=k+' km';
+document.getElementById('t').textContent=Math.floor(h)+' h '+String(Math.round(h%1*60)).padStart(2,'0');
+document.getElementById('c').textContent=fmt(day)+' €';document.getElementById('m').textContent=Math.round(day*30)+' €';}
+km.addEventListener('input',calc);calc();
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').style.display='block';e.target.querySelector('button').textContent='Demande envoyée';});
+</script>
+</body>
+</html>

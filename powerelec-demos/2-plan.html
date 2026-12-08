@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PowerElec, électricien en Centre Bretagne (maquette 2 : Plan)</title>
+<meta name="description" content="Électricien en Centre Bretagne : rénovation pièce par pièce, mise aux normes, dépannage, borne de recharge.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0A1A4A;--blue:#0A4FB0;--mid:#1B7FC8;--cyan:#12C3DC;--yellow:#FFBE0A;--copper:#C98A5B;--calque:#EAF2FB;--line:#B9CFEA}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Figtree,system-ui,sans-serif;color:var(--navy);background:var(--calque);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:32px 32px;font-size:17px;line-height:1.65}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.demo{background:var(--navy);color:#fff;text-align:center;font-size:14px;padding:6px 12px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 5vw}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:"Bricolage Grotesque";font-weight:800;font-size:26px}
+.brand img{width:48px;background:var(--navy);border-radius:10px;padding:5px}
+header a.call{white-space:nowrap;font-weight:600;text-decoration:none;border:2px solid var(--navy);padding:9px 18px;border-radius:30px;background:#fff}
+header a.call:hover{background:var(--yellow)}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;line-height:1.02}
+.hero{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:center;padding:40px 0 70px}
+.hero h1{font-size:clamp(42px,5.4vw,76px);font-weight:800;letter-spacing:-1.5px}
+.hero p{font-size:20px;margin:20px 0 0;max-width:27em}
+.plan{background:#fff;border:2px solid var(--navy);border-radius:4px;padding:14px;box-shadow:10px 10px 0 var(--blue)}
+.plan svg{width:100%;height:auto;display:block}
+.room{fill:#fff;stroke:var(--navy);stroke-width:4;cursor:pointer;transition:fill .15s}
+.room:hover{fill:#E2F4F8}
+.room.on{fill:#FFF3CC}
+.rname{font:600 15px Figtree,sans-serif;fill:var(--navy);pointer-events:none}
+.sym{fill:none;stroke:var(--mid);stroke-width:2.2;pointer-events:none}
+.sym.f{fill:var(--yellow);stroke:var(--navy)}
+.caption{display:flex;justify-content:space-between;font-size:14px;color:#3B5A8F;margin-top:8px}
+.room-info{background:var(--navy);color:#fff;border-radius:4px;padding:26px 28px;margin-top:20px;min-height:170px}
+.room-info h3{font-size:30px;color:var(--yellow)}
+.room-info ul{margin:10px 0 0 20px}
+section{padding:70px 0}
+h2{font-size:clamp(34px,4vw,52px);font-weight:800;letter-spacing:-1px;margin-bottom:18px;max-width:16em}
+.paper{background:#fff;border:2px solid var(--navy);border-radius:4px;padding:40px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;counter-reset:s;list-style:none}
+.steps li{counter-increment:s;border-top:4px solid var(--navy);padding-top:14px}
+.steps li::before{content:counter(s);font:800 44px "Bricolage Grotesque";color:var(--mid);display:block;line-height:1}
+.steps h3{font-size:22px;margin:8px 0 4px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.quote{font-size:21px;font-family:"Bricolage Grotesque";font-weight:500;line-height:1.35}
+.quote cite{display:block;font:500 15px Figtree;color:#3B5A8F;margin-top:10px}
+.facts{display:grid;gap:14px}
+.facts div{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding-bottom:10px}
+.facts strong{color:var(--blue)}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.contact .tel{display:inline-block;font:800 clamp(36px,4.4vw,56px) "Bricolage Grotesque";text-decoration:none;margin:12px 0;background:var(--yellow);padding:4px 14px}
+form{display:grid;gap:12px}
+label{font-weight:600;font-size:15px}
+input,select,textarea{width:100%;margin-top:4px;padding:12px;border:2px solid var(--navy);border-radius:4px;font:inherit;background:#fff}
+button.send{background:var(--navy);color:#fff;border:0;border-radius:4px;padding:15px;font:700 18px Figtree;cursor:pointer}
+button.send:hover{background:var(--blue)}
+.ok{display:none;background:#D8F6E6;border:2px solid #2BB673;padding:10px;border-radius:4px;font-weight:600}
+footer{padding:30px 0 40px;font-size:14px;color:#3B5A8F}
+@media (max-width:480px){.brand{font-size:21px}.brand img{width:40px}header a.call{padding:8px 12px;font-size:15px}}
+@media (max-width:900px){.hero,.split,.contact{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.paper{padding:24px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="demo">Maquette 2 sur 5 proposée par Yolpee à PowerElec. Téléphone, adresse et avis sont des exemples à remplacer.</div>
+<div class="wrap">
+<header>
+  <a class="brand" href="#"><img src="logo-transparent.png" alt="">PowerElec</a>
+  <a class="call" href="tel:+33298000000">02 98 00 00 00</a>
+</header>
+
+<div class="hero">
+  <div>
+    <h1>Pièce par pièce, une installation sûre et pensée pour vous.</h1>
+    <p>Électricien en Centre Bretagne pour la rénovation, la mise aux normes et le dépannage. Cliquez sur une pièce du plan pour voir ce qu'on y fait.</p>
+  </div>
+  <div>
+    <div class="plan">
+      <svg viewBox="0 0 600 400" role="group" aria-label="Plan de maison interactif">
+        <rect class="room" data-r="sejour" x="10" y="10" width="300" height="220" tabindex="0" role="button" aria-label="Séjour"/>
+        <rect class="room" data-r="cuisine" x="310" y="10" width="160" height="150" tabindex="0" role="button" aria-label="Cuisine"/>
+        <rect class="room" data-r="sdb" x="470" y="10" width="120" height="150" tabindex="0" role="button" aria-label="Salle de bain"/>
+        <rect class="room" data-r="chambre" x="310" y="160" width="280" height="230" tabindex="0" role="button" aria-label="Chambre"/>
+        <rect class="room" data-r="garage" x="10" y="230" width="190" height="160" tabindex="0" role="button" aria-label="Garage"/>
+        <rect class="room" data-r="entree" x="200" y="230" width="110" height="160" tabindex="0" role="button" aria-label="Entrée et tableau"/>
+        <text class="rname" x="30" y="40">Séjour</text><text class="rname" x="326" y="40">Cuisine</text><text class="rname" x="484" y="40">Salle de bain</text>
+        <text class="rname" x="326" y="190">Chambre</text><text class="rname" x="26" y="260">Garage</text><text class="rname" x="214" y="260">Entrée</text>
+        <!-- symboles : prises, points lumineux, tableau, borne -->
+        <g class="sym"><circle cx="160" cy="120" r="12"/><path d="M151 111l18 18M169 111l-18 18"/></g>
+        <g class="sym"><path d="M40 200a12 12 0 0 1 24 0"/><path d="M52 200v12"/></g>
+        <g class="sym"><path d="M260 200a12 12 0 0 1 24 0"/><path d="M272 200v12"/></g>
+        <g class="sym"><path d="M350 130a12 12 0 0 1 24 0"/><path d="M362 130v12"/><path d="M400 130a12 12 0 0 1 24 0"/><path d="M412 130v12"/></g>
+        <g class="sym"><circle cx="530" cy="95" r="10"/><path d="M523 88l14 14M537 88l-14 14"/></g>
+        <g class="sym"><circle cx="450" cy="280" r="12"/><path d="M441 271l18 18M459 271l-18 18"/></g>
+        <rect class="sym f" x="236" y="290" width="38" height="52" rx="3"/>
+        <g class="sym"><rect x="60" y="300" width="30" height="46" rx="4" style="fill:var(--cyan);stroke:var(--navy)"/><path d="M75 312l-6 12h10l-6 12" style="stroke:var(--navy)"/></g>
+      </svg>
+      <div class="caption"><span>Plan d'exemple, échelle libre</span><span>Jaune : tableau. Cyan : borne de recharge.</span></div>
+    </div>
+    <div class="room-info" id="info" aria-live="polite"></div>
+  </div>
+</div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="paper">
+      <h2>Comment se passe un chantier</h2>
+      <ol class="steps">
+        <li><h3>Visite</h3><p>On passe voir l'installation, gratuitement, et on écoute vos usages.</p></li>
+        <li><h3>Devis</h3><p>Un devis écrit sous 48 h, ligne par ligne, sans frais cachés.</p></li>
+        <li><h3>Travaux</h3><p>Chantier protégé et nettoyé chaque soir. Courant rétabli la nuit.</p></li>
+        <li><h3>Remise</h3><p>Schéma du tableau, attestation et explications avant de partir.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div class="paper">
+      <h2>Ce qu'en disent les clients</h2>
+      <p class="quote">« Il a refait toute l'électricité de la longère sans casser les vieux murs, et le plan du tableau est punaisé dans le garage. »<cite>Avis d'exemple, Annick à Huelgoat</cite></p>
+    </div>
+    <div class="paper facts">
+      <h2>En bref</h2>
+      <div><span>Secteur</span><strong>Centre Bretagne, 30 km</strong></div>
+      <div><span>Devis</span><strong>gratuit, sous 48 h</strong></div>
+      <div><span>Urgences</span><strong>7 j/7</strong></div>
+      <div><span>Garantie</span><strong>décennale</strong></div>
+    </div>
+  </div>
+</section>
+
+<section id="devis">
+  <div class="wrap">
+    <div class="paper contact">
+      <div>
+        <h2>Un projet, une panne ?</h2>
+        <p>Le plus simple, c'est d'appeler :</p>
+        <a class="tel" href="tel:+33298000000">02 98 00 00 00</a>
+        <p>Lundi au vendredi de 8 h à 18 h 30.<br>PowerElec, Centre Bretagne (adresse à compléter)</p>
+      </div>
+      <form id="f">
+        <label>Votre nom<input name="nom" required autocomplete="name"></label>
+        <label>Téléphone<input name="tel" type="tel" required autocomplete="tel"></label>
+        <label>Pièce concernée<select name="piece" id="piece"><option>Toute la maison</option><option>Séjour</option><option>Cuisine</option><option>Salle de bain</option><option>Chambre</option><option>Garage</option><option>Entrée et tableau</option></select></label>
+        <label>Votre besoin<textarea name="msg" rows="3"></textarea></label>
+        <button class="send" type="submit">Envoyer ma demande</button>
+        <p class="ok" id="ok" role="status">Demande envoyée. PowerElec vous rappelle dans la journée.</p>
+      </form>
+    </div>
+  </div>
+</section>
+<div class="wrap"><footer>Maquette réalisée par Yolpee (yolpee.com) pour PowerElec. Contenus d'exemple.</footer></div>
+
+<script>
+const R={
+ sejour:["Séjour","Plus de prises là où vous vivez vraiment, et un éclairage qui se règle.",["Prises supplémentaires et prise TV/RJ45","Variateurs et spots encastrés","Câblage pour home cinéma"],"Séjour"],
+ cuisine:["Cuisine","Chaque gros appareil sur son propre circuit, comme l'exige la norme.",["Circuits dédiés four, plaque, lave-vaisselle","Prises plan de travail à bonne hauteur","Éclairage sous meubles"],"Cuisine"],
+ sdb:["Salle de bain","La pièce la plus encadrée : on respecte les volumes de sécurité.",["Respect des volumes 0 à 2","Sèche-serviettes et miroir lumineux","Liaison équipotentielle"],"Salle de bain"],
+ chambre:["Chambre","Un endroit calme, avec ce qu'il faut à côté du lit.",["Prises USB en tête de lit","Volets roulants électriques","Chauffage programmable"],"Chambre"],
+ garage:["Garage","L'endroit idéal pour la borne de recharge et l'atelier.",["Borne de recharge 7 kW","Prises atelier et éclairage LED","Commande de porte de garage"],"Garage"],
+ entree:["Entrée et tableau","Le cœur de l'installation : un tableau neuf, clair et étiqueté.",["Remplacement du tableau électrique","Interrupteurs différentiels 30 mA","Mise à la terre contrôlée"],"Entrée et tableau"]
+};
+const info=document.getElementById('info'),rooms=document.querySelectorAll('.room');
+function pick(k){const r=R[k];rooms.forEach(x=>x.classList.toggle('on',x.dataset.r===k));info.innerHTML=`<h3>${r[0]}</h3><p>${r[1]}</p><ul>${r[2].map(x=>`<li>${x}</li>`).join('')}</ul>`;document.getElementById('piece').value=r[3];}
+rooms.forEach(x=>{x.addEventListener('click',()=>pick(x.dataset.r));x.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(x.dataset.r);}});});
+pick('entree');
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').style.display='block';e.target.querySelector('button').textContent='Demande envoyée';});
+</script>
+</body>
+</html>
