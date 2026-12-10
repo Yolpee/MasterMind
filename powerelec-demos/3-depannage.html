@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PowerElec, dépannage électrique 7 j/7 (maquette 3 : Dépannage)</title>
+<meta name="description" content="Panne de courant, disjoncteur qui saute, odeur de brûlé : PowerElec intervient autour de Spézet 7 j/7.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Public+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0A1A4A;--deep:#06112F;--blue:#0A4FB0;--cyan:#12C3DC;--yellow:#FFBE0A;--amber:#F2A900;--copper:#C98A5B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Public Sans",system-ui,sans-serif;color:var(--navy);background:var(--yellow);font-size:17px;line-height:1.6}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--navy);outline-offset:3px}
+.demo{background:var(--navy);color:#fff;text-align:center;font-size:14px;padding:6px 12px}
+.disp{font-family:"Big Shoulders Display",Impact,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 5vw}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 30px "Big Shoulders Display"}
+.brand img{width:46px;background:var(--navy);border-radius:8px;padding:4px}
+.state{display:flex;align-items:center;gap:10px;font-weight:700;background:var(--navy);color:#fff;padding:8px 16px;border-radius:40px;font-size:15px}
+.dot{width:11px;height:11px;border-radius:50%;background:#3BDB8F;animation:p 1.8s infinite}
+@keyframes p{0%{box-shadow:0 0 0 0 rgba(59,219,143,.8)}80%,100%{box-shadow:0 0 0 12px rgba(59,219,143,0)}}
+.hero{padding:30px 5vw 50px;border-bottom:14px solid var(--navy);background:repeating-linear-gradient(-45deg,var(--navy) 0 26px,var(--yellow) 26px 52px) bottom/100% 14px no-repeat}
+.hero h1{font:800 clamp(30px,4vw,48px)/1 "Big Shoulders Display";max-width:20em}
+.tel{display:block;white-space:nowrap;font:900 clamp(40px,14vw,230px)/.86 "Big Shoulders Display";text-decoration:none;letter-spacing:-1px;margin:14px 0 20px}
+.tel:hover{color:var(--blue)}
+.hero p{font-size:20px;max-width:34em;font-weight:500}
+section{padding:70px 5vw}
+h2{font:900 clamp(40px,5.5vw,72px)/.95 "Big Shoulders Display";margin-bottom:24px}
+.triage{background:var(--navy);color:#fff}
+.triage h2{color:var(--yellow)}
+.symptoms{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
+.symptoms button{font:700 18px "Public Sans";background:transparent;color:#fff;border:2px solid #4D68A8;border-radius:40px;padding:12px 20px;cursor:pointer}
+.symptoms button[aria-pressed="true"]{background:var(--yellow);color:var(--navy);border-color:var(--yellow)}
+.advice{display:grid;grid-template-columns:1fr 1fr;gap:30px;background:var(--deep);border-radius:8px;padding:30px;min-height:200px}
+.advice h3{font:800 30px "Big Shoulders Display";color:var(--cyan);margin-bottom:8px}
+.advice ol{margin-left:22px}
+.advice ol li{margin-bottom:6px}
+.advice .urg{font-weight:700;color:var(--yellow)}
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:4px solid var(--navy)}
+.prices div{padding:22px 24px 24px 0;border-bottom:2px solid var(--navy)}
+.prices strong{display:block;font:900 52px/1 "Big Shoulders Display"}
+.prices span{font-weight:700}
+.note{margin-top:16px;font-size:15px}
+.bar{background:#fff;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+blockquote{font-size:22px;font-weight:500;border-left:6px solid var(--yellow);padding-left:18px}
+cite{display:block;font-size:15px;font-style:normal;margin-top:8px;color:#3B4C78}
+.towns{display:flex;flex-wrap:wrap;gap:8px 20px;font:800 26px "Big Shoulders Display"}
+footer{background:var(--navy);color:#C9D6F0;padding:26px 5vw 100px;font-size:14px}
+.callbar{position:fixed;left:12px;right:12px;bottom:12px;background:var(--navy);color:var(--yellow);text-align:center;font:900 28px "Big Shoulders Display";padding:14px;border-radius:10px;text-decoration:none;display:none;box-shadow:0 6px 0 var(--deep)}
+@media (max-width:820px){.advice,.bar{grid-template-columns:1fr}.prices{grid-template-columns:1fr}.callbar{display:block}.state{display:none}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}}
+</style>
+</head>
+<body>
+<div class="demo">Maquette 3 sur 5 proposée par Yolpee à PowerElec. Tarifs et avis sont des exemples à remplacer.</div>
+<header>
+  <a class="brand" href="#"><img src="logo-transparent.png" alt="">PowerElec</a>
+  <div class="state"><span class="dot" aria-hidden="true"></span><span id="st">Disponible</span></div>
+</header>
+
+<section class="hero">
+  <h1>Plus de courant ? Un électricien du coin décroche.</h1>
+  <a class="tel" href="tel:+33748103198">07 48 10 31 98</a>
+  <p id="eta">Spézet et 30 km autour, 7 j/7. Prix du déplacement annoncé au téléphone, avant de venir.</p>
+</section>
+
+<section class="triage">
+  <h2>Que se passe-t-il chez vous ?</h2>
+  <div class="symptoms" role="group" aria-label="Choisissez votre situation">
+    <button aria-pressed="true" data-s="noir">Tout est coupé</button>
+    <button aria-pressed="false" data-s="saute">Le disjoncteur saute</button>
+    <button aria-pressed="false" data-s="brule">Odeur de brûlé</button>
+    <button aria-pressed="false" data-s="prise">Une prise ne marche plus</button>
+    <button aria-pressed="false" data-s="eau">Dégât des eaux</button>
+  </div>
+  <div class="advice" id="adv" aria-live="polite"></div>
+</section>
+
+<section>
+  <h2>Des prix annoncés, pas devinés</h2>
+  <div class="prices">
+    <div><span>Déplacement et diagnostic</span><strong>dès 69 €</strong>en journée, en semaine</div>
+    <div><span>Remplacement d'un disjoncteur</span><strong>dès 95 €</strong>pièce et main-d'œuvre</div>
+    <div><span>Intervention soir et week-end</span><strong>+ 50 %</strong>annoncé avant de partir</div>
+  </div>
+  <p class="note">Tarifs d'exemple à remplacer par ceux de PowerElec.</p>
+</section>
+
+<section class="bar">
+  <div>
+    <h2>Ils ont appelé</h2>
+    <blockquote>« Coupure totale un samedi soir avec un bébé à la maison. Il était là 50 minutes après. »<cite>Avis d'exemple, Gaëlle à Rostrenen</cite></blockquote>
+  </div>
+  <div>
+    <h2>Secteur couvert</h2>
+    <div class="towns"><span>Spézet</span><span>Carhaix</span><span>Châteauneuf-du-Faou</span><span>Gourin</span><span>Rostrenen</span><span>Saint-Goazec</span><span>Landeleau</span><span>Huelgoat</span></div>
+  </div>
+</section>
+
+<footer>PowerElec, électricien en Spézet (29540). Maquette réalisée par Yolpee (yolpee.com), contenus d'exemple.</footer>
+<a class="callbar" href="tel:+33748103198">Appeler PowerElec</a>
+
+<script>
+const A={
+ noir:["Tout est coupé","Regardez d'abord si les voisins ont du courant.",["Si tout le quartier est coupé : c'est le réseau, appelez Enedis.","Sinon, vérifiez le disjoncteur général (près du compteur).","Réarmez-le une fois. S'il ressaute, ne forcez pas."],"Il ressaute ? Appelez-nous."],
+ saute:["Le disjoncteur saute","Un appareil ou un circuit est en défaut.",["Débranchez les appareils de la pièce concernée.","Réarmez, puis rebranchez un appareil à la fois.","Si ça saute sans rien de branché, le défaut est dans les fils."],"Défaut dans les fils : c'est pour nous."],
+ brule:["Odeur de brûlé","Ne prenez pas de risque.",["Coupez le disjoncteur général immédiatement.","Ne touchez pas à la prise ou à l'appareil qui chauffe.","S'il y a de la fumée ou des flammes, appelez le 18."],"Appelez-nous dès que c'est sécurisé."],
+ prise:["Une prise ne marche plus","Souvent un problème simple, parfois un fil desserré.",["Testez avec un autre appareil.","Regardez si un disjoncteur divisionnaire est baissé.","Une prise noircie ou tiède : ne l'utilisez plus."],"Prise abîmée : remplacement rapide."],
+ eau:["Dégât des eaux","L'eau et l'électricité ne font pas bon ménage.",["Coupez le courant au tableau sans marcher dans l'eau.","Coupez l'arrivée d'eau.","Prévenez votre assurance avant les travaux."],"On vérifie l'installation avant de remettre le courant."]
+};
+const adv=document.getElementById('adv');
+function show(k){const a=A[k];adv.innerHTML=`<div><h3>${a[0]}</h3><p>${a[1]}</p><p class="urg" style="margin-top:14px">${a[3]}</p></div><ol>${a[2].map(x=>`<li>${x}</li>`).join('')}</ol>`;}
+document.querySelectorAll('.symptoms button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.symptoms button').forEach(o=>o.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');show(b.dataset.s);}));
+show('noir');
+const h=new Date().getHours(),j=new Date().getDay(),open=j>0&&j<6&&h>=8&&h<19;
+document.getElementById('st').textContent=open?'Disponible maintenant':'Astreinte soir et week-end';
+</script>
+</body>
+</html>

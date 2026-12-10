@@ -1,0 +1,13 @@
+{
+  "name": "yolpee-vitrines",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Atelier Yolpee : 1000 modèles de sites vitrines et comptes clients, sans dépendance.",
+  "main": "server.js",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js",
+    "export": "node scripts/export-static.js",
+    "test": "node test/comptes.test.js"
+  }
+}
